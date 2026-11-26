@@ -1,37 +1,67 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(MaterialApp(
-    home: PantallaContadorState(),
-  ));
+void main(){
+    runApp(MiApp());
 }
 
-class PantallaContadorState extends StatefulWidget {
+class MiApp extends StatelessWidget {
   const new({super.key});
 
   @override
-  State<PantallaContadorState> createState() => _PantallaContadorStateState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Fiestra1(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
 }
 
-class _PantallaContadorStateState extends State<PantallaContadorState> {
-  int _contador = 0;
+class Contador extends StatefulWidget {
+  final String titulo;
+  final int num;
+  const new({required this.num, required this.titulo, super.key});
 
-  void incrementar(){
+  @override
+  State<Contador> createState() => _ContadorState();
+}
+
+class _ContadorState extends State<Contador> {
+  int contador = 0;
+  
+  incrementar(){
     setState(() {
-    _contador++;
-    print("Valor contador : $_contador");
+      contador += widget.num;
     });
   }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.titulo),),
+      body: Center(child: Column(
+        children: [
+          Text("Contador $contador"),
+          ElevatedButton(onPressed: incrementar, child: Text("Sumar ${widget.num}")),
+        ],
+      ))
+    );
+  }
+}
+
+class Fiestra1 extends StatelessWidget {
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Text("Contador : $_contador"),
-          ElevatedButton(onPressed: incrementar, child: Text("Incrementar contador"))
-        ],
-      )
+      appBar: AppBar(title: Text("Fiestra 1"),),
+      body: Center(child: ElevatedButton(
+        onPressed: () {
+          Navigator.push(context,
+            MaterialPageRoute(builder: (context) => const Contador(num: 30, titulo: "Viva er betis"))
+          );
+        }
+      , child: Text("Ir a contador"))),
     );
   }
 }
+
