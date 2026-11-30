@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MiApp());
 }
 
 class MiApp extends StatelessWidget {
@@ -9,7 +8,7 @@ class MiApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Fiestra1(),
     );
@@ -139,7 +138,7 @@ class _ContadorCelaState extends State<ContadorCela> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: widget.corFondo,
       ),
@@ -154,7 +153,7 @@ class _ContadorCelaState extends State<ContadorCela> {
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           ElevatedButton(
             onPressed: _incrementar,
             child: Text(widget.textoBoton),
