@@ -45,13 +45,17 @@ class Visor extends StatelessWidget {
         padding:const EdgeInsets.all(16),
         alignment: Alignment.centerRight,
         color: Colors.black,
-        child: Text(
-          texto,
-          maxLines: 1,
-          style: TextStyle(
-            color: Colors.white 
+        child: FittedBox(
+          child: Text(
+            texto,
+            maxLines: 1,
+            overflow:  TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white ,
+              fontSize: 48
+            ),
           ),
-        ),
+        )
     );
   }
 }
@@ -78,9 +82,36 @@ class Teclado extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Tecla(texto: "+", aoPremer: aoPremerOperador))
+            Expanded(child: Tecla(texto: "7", aoPremer: () => aoPremerDigito(7))),
+            Expanded(child: Tecla(texto: "8", aoPremer: () => aoPremerDigito(8))),
+            Expanded(child: Tecla(texto: "9", aoPremer: () => aoPremerDigito(9))),
+            Expanded(child: Tecla(texto: "*", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("*"))),
           ],
-        )
+        ),
+        Row(
+          children: [
+            Expanded(child: Tecla(texto: "4", aoPremer: () => aoPremerDigito(4))),
+            Expanded(child: Tecla(texto: "5", aoPremer: () => aoPremerDigito(5))),
+            Expanded(child: Tecla(texto: "6", aoPremer: () => aoPremerDigito(6))),
+            Expanded(child: Tecla(texto: "/", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("/"))),
+          ],
+        ),
+        Row(
+          children: [
+            Expanded(child: Tecla(texto: "1", aoPremer: () => aoPremerDigito(1))),
+            Expanded(child: Tecla(texto: "2", aoPremer: () => aoPremerDigito(2))),
+            Expanded(child: Tecla(texto: "3", aoPremer: () => aoPremerDigito(3))),
+            Expanded(child: Tecla(texto: "+", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("+"))),
+          ],
+        ),
+        Row(
+          children: [
+            Expanded(child: Tecla(texto: "AC", corFondo: Colors.grey, aoPremer: aoBorrar)),
+            Expanded(child: Tecla(texto: "0", aoPremer: () => aoPremerDigito(0))),
+            Expanded(child: Tecla(texto: "=", corFondo: Colors.grey, aoPremer: aoCalcular)),
+            Expanded(child: Tecla(texto: "-", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("-"))),
+          ],
+        ),
       ],
     );
   }
@@ -94,7 +125,7 @@ class Tecla extends StatelessWidget {
   final VoidCallback aoPremer;
 
   const new({
-    this.corFondo = Colors.blueGrey,
+    this.corFondo,
     required this.texto,
     required this.aoPremer,
     super.key
@@ -102,12 +133,15 @@ class Tecla extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: aoPremer,
-      style: ElevatedButton.styleFrom(backgroundColor: corFondo),
-      child: Text(
-        texto,
-        style: const TextStyle(fontSize: 24),
+    return Padding(
+      padding: EdgeInsets.all(8),
+      child: ElevatedButton(
+        onPressed: aoPremer,
+        style: ElevatedButton.styleFrom(backgroundColor: corFondo),
+        child: Text(
+          texto,
+          style: const TextStyle(fontSize: 24),
+        )
       )
     );
   }
