@@ -107,7 +107,7 @@ class PantallaObradoiros extends StatelessWidget {
   const PantallaObradoiros({super.key});
 
   static const obradoiros = [
-    ('Robots ABB e UR','10.00'),
+    ('Robots ABB e UR','10:00'),
     ('Química nuclear','11:00'),
     ('Satélites do noso espazo','13.00'),
     ('enerxías renovables','13:45')
