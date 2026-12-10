@@ -22,12 +22,42 @@ class FiestraCalculadora extends StatefulWidget {
 }
 
 class _FiestraCalculadoraState extends State<FiestraCalculadora> {
+  final ModeloCalculadora _modelo = ModeloCalculadora();
+
+  void _premerDigito(int digito) {
+    setState(() => _modelo.premerDigito(digito));
+  }
+
+  void _premerOperador(String operador) {
+    setState(() => _modelo.premerOperador(operador));
+  }
+
+  void _calcular() {
+    setState(() => _modelo.calcular());
+  }
+
+  void _borrar() {
+    setState(() => _modelo.borrar());
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Calculadora básica')),
+      body: Column(
+        children: [
+          Visor(texto: _modelo.visor),
+          Teclado(
+            aoCalcular: _calcular,
+            aoBorrar: _borrar,
+            aoPremerDigito: _premerDigito,
+            aoPremerOperador: _premerOperador,
+          ),
+        ],
+      ),
+    );
   }
 }
-
 
 // Visor -> recibe el texto por el constructor
 
@@ -42,7 +72,7 @@ class Visor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        padding:const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         alignment: Alignment.centerRight,
         color: Colors.black,
         child: FittedBox(
@@ -134,7 +164,7 @@ class Tecla extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(8),
+      padding: EdgeInsets.all(5),
       child: ElevatedButton(
         onPressed: aoPremer,
         style: ElevatedButton.styleFrom(backgroundColor: corFondo),
@@ -144,5 +174,59 @@ class Tecla extends StatelessWidget {
         )
       )
     );
+  }
+}
+
+class ModeloCalculadora {
+  int _acumulado = 0;       
+  int _actual = 0;          
+  String? _operador;        
+  bool _escribindo = false; 
+  bool _erro = false;
+
+  String get visor {
+    if (_erro) { return 'Error'; } 
+    else if (_escribindo) { return '$_actual'; } 
+    else { return '$_acumulado'; }
+  }
+
+  void premerDigito(int digito) {
+    if (_erro) { borrar(); }
+    if (!_escribindo) {
+      _actual = digito;
+      _escribindo = true;
+    } else { _actual = _actual * 10 + digito; }
+  }
+
+  void premerOperador(String operador) {
+    if (_erro) return;
+
+    if (_escribindo) {
+      if (_operador != null) {
+
+      } else {
+
+      }
+      _escribindo = false;
+    }
+
+    _operador = operador;
+  }
+
+  void calcular() {
+    
+  }
+
+  void borrar() {
+    _acumulado = 0;
+    _actual = 0;
+    _operador = null;
+    _escribindo = false;
+    _erro = false;
+  }
+
+  int _operar(int a, String operador, int b) {
+
+    return 0;
   }
 }
