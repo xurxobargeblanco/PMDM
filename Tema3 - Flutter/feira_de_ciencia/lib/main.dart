@@ -209,7 +209,7 @@ class PantallaContadores extends StatelessWidget {
                 corFondo: Colors.blue.shade50,
                 ancho: 220, altoo: 110,
                 textBoton: 'Sumar 2 visitas',
-                valorInicial: 4, incremento: 2,
+                valorInicial: 2, incremento: 2,
               ),
               const SizedBox(height: 12),
               Contador(
@@ -217,7 +217,7 @@ class PantallaContadores extends StatelessWidget {
                 corFondo: Colors.purple.shade50,
                 ancho: 240, altoo: 120,
                 textBoton: 'Sumar 5 visitas',
-                valorInicial: 10, incremento: 5,
+                valorInicial: 5, incremento: 5,
               ),
               const SizedBox(height: 16),
             ],
