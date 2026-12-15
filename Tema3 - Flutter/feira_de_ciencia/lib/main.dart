@@ -17,12 +17,12 @@ class MiApp extends StatelessWidget {
 }
 
 class Fiestra extends StatelessWidget {
-  String titulo;
-  Widget contido;
-  Widget? leading;
-  List<Widget>? actions;
+  final String titulo;
+  final Widget contido;
+  final Widget? leading;
+  final List<Widget>? actions;
   
-  Fiestra({
+  const Fiestra({
     required this.titulo,
     required this.contido,
     this.leading ,
@@ -131,16 +131,16 @@ class PantallaObradoiros extends StatelessWidget {
 }
 
 class Contador extends StatefulWidget {
-  Color corTexto;
-  Color corFondo;
-  double ancho;
-  double altoo;
-  String textBoton;
-  int valorInicial;
-  int incremento;
+  final Color corTexto;
+  final Color corFondo;
+  final double ancho;
+  final double altoo;
+  final String textBoton;
+  final int valorInicial;
+  final int incremento;
 
 
-  Contador({
+  const Contador({
     required this.corTexto,
     required this.corFondo,
     required this.ancho,
