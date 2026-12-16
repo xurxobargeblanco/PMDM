@@ -4,6 +4,7 @@ void main() {
   runApp(MiApp());
 }
 
+// Raíz da aplicación: o MaterialApp só se crea aquí, unha vez.
 class MiApp extends StatelessWidget {
   const MiApp({super.key});
 
@@ -16,6 +17,9 @@ class MiApp extends StatelessWidget {
   }
 }
 
+// Estrutura común das catro pantallas (Scaffold + AppBar).
+// A cor de fondo e a do texto e das iconas defínense só aquí;
+// cada pantalla pasa o seu título, contido, leading e actions.
 class Fiestra extends StatelessWidget {
   final String titulo;
   final Widget contido;
@@ -45,6 +49,8 @@ class Fiestra extends StatelessWidget {
   }
 }
 
+// Pantalla inicial: benvida e acceso ás outras tres pantallas.
+// Navigator.push abre cada destino sen pasarlle datos.
 class PantallaInicial extends StatelessWidget {
   const PantallaInicial({super.key});
 
@@ -53,10 +59,12 @@ class PantallaInicial extends StatelessWidget {
     return Fiestra(
     titulo: "Feira da ciencia",
     contido: const Center(child: Text("Benvidos a feira da ciencia"),),
+    // O botón de leading leva á pantalla de información
     leading: IconButton(
       onPressed: () => Navigator.push(context,
         MaterialPageRoute(builder: (context) => const PantallaInformacion())), 
       icon: Icon(Icons.info_outline)),
+      // Os botóns de actions levan a obradoiros e a contadores
       actions: [
         IconButton(
           onPressed: () => Navigator.push(context,
@@ -73,6 +81,8 @@ class PantallaInicial extends StatelessWidget {
   }
 }
 
+// Ficha da feira: icona á esquerda e, á dereita, unha columna
+// co nome, o lugar e o horario.
 class PantallaInformacion extends StatelessWidget {
   const PantallaInformacion({super.key});
 
@@ -80,10 +90,12 @@ class PantallaInformacion extends StatelessWidget {
   Widget build(BuildContext context) {
     return Fiestra(
       titulo: "Información",
+      // Navigator.pop volve á pantalla anterior
       leading: IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.arrow_back)),
       contido: Padding(
         padding: EdgeInsets.all(12),
         child: Row(
+          // Aliña a icona co principio do texto
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(Icons.push_pin),
@@ -103,9 +115,11 @@ class PantallaInformacion extends StatelessWidget {
   }
 }
 
+// Programa de obradoiros.
 class PantallaObradoiros extends StatelessWidget {
   const PantallaObradoiros({super.key});
 
+  // Cada obradoiro é un record (nome, hora): $1 é o nome e $2 a hora
   static const obradoiros = [
     ('Robots ABB e UR','10:00'),
     ('Química nuclear','11:00'),
@@ -119,6 +133,7 @@ class PantallaObradoiros extends StatelessWidget {
       titulo: "Obradoiros", 
       leading: IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.arrow_back)),
       contido: 
+        // ListView.builder constrúe cada fila só cando fai falta
         ListView.builder(
           itemCount: obradoiros.length,
           itemBuilder: (context, indice) => ListTile(
@@ -130,6 +145,8 @@ class PantallaObradoiros extends StatelessWidget {
   }
 }
 
+// Contador reutilizable. A configuración chega polo construtor
+// e o valor actual vive no State, así que cada instancia leva a súa conta.
 class Contador extends StatefulWidget {
   final Color corTexto;
   final Color corFondo;
@@ -158,6 +175,8 @@ class Contador extends StatefulWidget {
 class _ContadorState extends State<Contador> {
   int valor = 0;
 
+  // widget non está dispoñible ao declarar o campo,
+  // por iso o valor inicial se le aquí, unha soa vez.
   @override
   void initState(){
     super.initState();
@@ -175,6 +194,7 @@ class _ContadorState extends State<Contador> {
         children: [
           Text('$valor', style: TextStyle(fontSize: 20,color: widget.corTexto),),
           ElevatedButton(
+            // setState avisa a Flutter de que debe repintar co novo valor
             onPressed: () => setState(() => valor += widget.incremento),
             child: Text(widget.textBoton))
         ],
@@ -183,6 +203,8 @@ class _ContadorState extends State<Contador> {
   }
 }
 
+// Tres contadores co mesmo widget e distinta configuración.
+// O desprazamento permite chegar a todos nunha pantalla baixa.
 class PantallaContadores extends StatelessWidget {
   const PantallaContadores({super.key});
 
