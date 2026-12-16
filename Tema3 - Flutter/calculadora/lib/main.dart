@@ -203,9 +203,9 @@ class ModeloCalculadora {
 
     if (_escribindo) {
       if (_operador != null) {
-
+        _acumulado = _operar(_acumulado, _operador.toString(), _actual);
       } else {
-
+        _acumulado = _actual;
       }
       _escribindo = false;
     }
@@ -214,7 +214,11 @@ class ModeloCalculadora {
   }
 
   void calcular() {
-    
+    if (_erro || _operador == null) return;
+
+    _acumulado = _operar(_acumulado, _operador.toString(), _actual);
+    _operador = null;
+    _escribindo = false;
   }
 
   void borrar() {
@@ -226,7 +230,21 @@ class ModeloCalculadora {
   }
 
   int _operar(int a, String operador, int b) {
-
-    return 0;
+    switch (operador) {
+      case '+':
+        return a + b;
+      case '-':
+        return a - b;
+      case '*':
+        return a * b;
+      case '/':
+        if (b == 0) {
+          _erro = true;
+          return 0;
+        }
+        return a ~/ b;
+      default:
+        return b;
+    }
   }
 }
