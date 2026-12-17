@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'tecla.dart';
 
+// TECLADO: contén os botóns e recibe as accións do compoñente pai
 class Teclado extends StatelessWidget {
   final VoidCallback aoCalcular;
   final VoidCallback aoBorrar;
@@ -19,6 +20,7 @@ class Teclado extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // Primeira fila: números do 7 ao 9 e multiplicación
         Row(
           children: [
             Expanded(child: Tecla(texto: "7", aoPremer: () => aoPremerDigito(7))),
@@ -27,6 +29,8 @@ class Teclado extends StatelessWidget {
             Expanded(child: Tecla(texto: "*", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("*"))),
           ],
         ),
+
+        // Segunda fila: números do 4 ao 6 e división
         Row(
           children: [
             Expanded(child: Tecla(texto: "4", aoPremer: () => aoPremerDigito(4))),
@@ -35,6 +39,8 @@ class Teclado extends StatelessWidget {
             Expanded(child: Tecla(texto: "/", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("/"))),
           ],
         ),
+
+        // Terceira fila: números do 1 ao 3 e suma
         Row(
           children: [
             Expanded(child: Tecla(texto: "1", aoPremer: () => aoPremerDigito(1))),
@@ -43,6 +49,8 @@ class Teclado extends StatelessWidget {
             Expanded(child: Tecla(texto: "+", corFondo: Colors.orange, aoPremer: () => aoPremerOperador("+"))),
           ],
         ),
+
+        // Última fila: borrar, cero, calcular e resta
         Row(
           children: [
             Expanded(child: Tecla(texto: "AC", corFondo: Colors.grey, aoPremer: aoBorrar)),

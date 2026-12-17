@@ -3,6 +3,7 @@ import '../modelo/modelo_calculadora.dart';
 import '../widgets/visor.dart';
 import '../widgets/teclado.dart';
 
+// Ventá principal da calculadora
 class FiestraCalculadora extends StatefulWidget {
   const new({super.key});
 
@@ -11,7 +12,12 @@ class FiestraCalculadora extends StatefulWidget {
 }
 
 class _FiestraCalculadoraState extends State<FiestraCalculadora> {
+
+  // Creamos o modelo onde se controla o funcionamento da calculadora
   final ModeloCalculadora _modelo = ModeloCalculadora();
+
+  // Cada botón chama ao método correspondente do modelo
+  // Usamos setState para actualizar a pantalla cando cambia algún valor
 
   void _premerDigito(int digito) {
     setState(() => _modelo.premerDigito(digito));
@@ -35,7 +41,10 @@ class _FiestraCalculadoraState extends State<FiestraCalculadora> {
       appBar: AppBar(title: const Text('Calculadora básica')),
       body: Column(
         children: [
+          // Mostramos no visor o valor que ten actualmente o modelo
           Visor(texto: _modelo.visor),
+
+          // Enviamos os métodos anteriores ao teclado mediante callbacks
           Teclado(
             aoCalcular: _calcular,
             aoBorrar: _borrar,

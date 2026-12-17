@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+// TECLA: compoñente reutilizable para crear todos os botóns
 class Tecla extends StatelessWidget {
   final Color? corFondo;
   final String texto;
@@ -17,6 +18,7 @@ class Tecla extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(5),
       child: ElevatedButton(
+        // Executamos a acción que recibimos ao premer o botón
         onPressed: aoPremer,
         style: ElevatedButton.styleFrom(backgroundColor: corFondo),
         child: Text(
